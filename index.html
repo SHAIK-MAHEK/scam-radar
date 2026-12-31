@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ScamRadar</title>
+<style>
+body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 40px; }
+textarea { width: 90%; max-width: 500px; height: 120px; padding: 12px; border-radius: 10px; font-size: 16px; }
+button { background: #ef4444; color: white; border: none; padding: 12px 30px; font-size: 18px; border-radius: 10px; cursor: pointer; margin-top: 15px; }
+#result { font-size: 22px; margin-top: 25px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>🛡️ ScamRadar</h1>
+<p>Paste any message below and check if it is a scam</p>
+<textarea id="msg" placeholder="Paste the message here..."></textarea>
+<br>
+<button onclick="check()">Check Message</button>
+<p id="result"></p>
+<script>
+function check() {
+  let message = document.getElementById("msg").value.toLowerCase();
+  let scamWords = ["won","free","prize","click","urgent","otp","bank","link","offer","job","pay"];
+  let score = 0;
+  let found = [];
+  for (let word of scamWords) {
+    if (message.includes(word)) { score++; found.push(word); }
+  }
+  let result = document.getElementById("result");
+  if (score >= 3) {
+    result.innerHTML = "🚨 Danger! This message is a scam<br>Risk Score: " + score + "<br>Found: " + found.join(", ");
+    result.style.color = "#ef4444";
+  } else if (score >= 1) {
+    result.innerHTML = "⚠️ Warning! This message looks suspicious<br>Risk Score: " + score + "<br>Found: " + found.join(", ");
+    result.style.color = "#facc15";
+  } else {
+    result.innerHTML = "✅ This message looks safe<br>Risk Score: 0";
+    result.style.color = "#22c55e";
+  }
+}
+</script>
+</body>
+</html>
